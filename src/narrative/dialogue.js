@@ -13,6 +13,8 @@ export const SPEAKERS = {
   tamsin: { name: 'Tamsin', pitch: 1.05 },
   oswin: { name: 'Oswin', pitch: 0.9 },
   baker: { name: 'The baker', pitch: 1.0 },
+  lorna: { name: 'Mum', pitch: 1.15, aside: 'on the answering machine' },
+  machine: { name: 'Answering machine', pitch: 0.7 },
   system: { name: '', pitch: 0 },
   unknown: { name: '???', pitch: 1.1 },
 };

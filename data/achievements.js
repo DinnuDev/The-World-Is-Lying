@@ -11,5 +11,8 @@ export const ACHIEVEMENTS = {
   junction_song: { title: 'Like a Song', desc: 'Learn the order in which Linden Street changes.' },
   cinnamon: { title: 'The Last One', desc: 'Buy a cinnamon knot.' },
   chapter2: { title: 'The Street That Moves', desc: 'Complete Chapter 2.' },
+  kitchen_table: { title: 'Properly', desc: 'Remember the true breakfast at Alder Row.' },
+  her_name: { title: 'Three Letters', desc: 'Learn your sister\'s name.' },
+  chapter3: { title: 'The House With No Owner', desc: 'Complete Chapter 3.' },
   rules_all: { title: 'Rulebook', desc: 'Collect all of Tilly\'s rules.' },
 };

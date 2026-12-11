@@ -356,6 +356,14 @@ export class Game {
       if (this.state.completedChapters.includes(this.state.chapter)) {
         const idx = CHAPTERS.findIndex((c) => c.id === this.state.chapter);
         const next = CHAPTERS[idx + 1];
+        if (next?.available) {
+          // The save finished a chapter that was the last one in an older build: carry on.
+          this.state.chapter = next.id;
+          this.state.location = null; this.state.player = null; this.state.objective = null;
+          this.state.checkpoint = 'start';
+          await this.enterChapter(next.id, true);
+          return;
+        }
         await this.ui.chapterCard({ number: next ? next.number : idx + 2, title: next ? next.title : 'The end', subtitle: 'This chapter is not built yet in this version. Your save will continue here when it is added. You can replay earlier chapters from Chapter Select.' });
         await this.ui.fade(false, 300);
         return;

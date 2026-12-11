@@ -2,7 +2,7 @@
 
 An original psychological mystery for the browser: third-person, landscape-first, playable on desktop, mobile and as an installable PWA. Built with vanilla ES modules, Three.js, Web Audio, IndexedDB and a service worker. No build step, no framework.
 
-> **Status (v0.3): Chapters 1 and 2 of 12 are playable** (roughly 30–50 minutes). The full story, all twelve chapters and five endings are designed in `docs/NARRATIVE_BIBLE.md`; chapters 3–12 and the endings are not implemented yet. See `docs/DEV_CHECKLIST.md` for exact status and the next step.
+> **Status (v0.4): Chapters 1–3 of 12 are playable** (roughly 50–75 minutes). The full story, all twelve chapters and five endings are designed in `docs/NARRATIVE_BIBLE.md`; chapters 4–12 and the endings are not implemented yet. See `docs/DEV_CHECKLIST.md` for exact status and the next step.
 
 ## Run locally
 

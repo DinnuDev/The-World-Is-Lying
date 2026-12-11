@@ -30,7 +30,7 @@ export function openJournal(game, startTab = 'evidence') {
       const d = c.evidence[id] || c.documents[id];
       detail.append(h('h3', d.title), h('div.src', d.where || ''));
       if (d.type) detail.append(renderDocument(d, game));
-      else for (const p of d.body || [d.text]) detail.append(h('p', { html: p }));
+      else for (const p of d.body || [d.text]) detail.append(h('p', { html: typeof p === 'function' ? p(game.state) : p }));
       if (d.note) detail.append(h('p.note', { html: d.note }));
     } else if (tab === 'people') {
       const p = c.people[id];

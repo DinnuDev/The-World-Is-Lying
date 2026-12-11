@@ -3,7 +3,7 @@
 export const CHAPTERS = [
   { id: 'ch01', number: 1, title: 'The Ordinary Day', subtitle: 'Thursday, 14 March. The paper says Friday.', available: true },
   { id: 'ch02', number: 2, title: 'The Street That Moves', subtitle: 'Linden Street has three ways of being. It never picks at random.', available: true },
-  { id: 'ch03', number: 3, title: 'The House With No Owner', subtitle: '', available: false },
+  { id: 'ch03', number: 3, title: 'The House With No Owner', subtitle: 'Seventeen Alder Row. Sold, sheeted, and kept exactly as it was.', available: true },
   { id: 'ch04', number: 4, title: 'The Wrong Version', subtitle: '', available: false },
   { id: 'ch05', number: 5, title: 'The People Who Remember', subtitle: '', available: false },
   { id: 'ch06', number: 6, title: 'The City Below', subtitle: '', available: false },
@@ -18,6 +18,7 @@ export const CHAPTERS = [
 const loaders = {
   ch01: () => import('./ch01/index.js'),
   ch02: () => import('./ch02/index.js'),
+  ch03: () => import('./ch03/index.js'),
 };
 const cache = new Map();
 

@@ -43,6 +43,10 @@ Flags are stored in `state.flags`. Integers allowed for trust.
 | `rules.N` | all | Tilly's Rule N collected (1–7) |
 | `mem.phone_1..4` | 1, 3, 7, 10 | Phone memory fragments |
 | `ch2.*` | Ch2 | see chapter data |
+| `ch3.clues`, `ch3.frags` | Ch3 | counters: clues read (drawing, height chart, cereal box); table versions seen |
+| `solved.kitchen_table` | Ch3 | true breakfast reconstructed; table anchored |
+| `knows.ada` | Ch3 | Ellis knows Ada's name (show "Ada" freely from here) |
+| `ch3.tilly_slip` | Ch3 | Tilly nearly said "hospital" |
 
 ## Memory fragments (core, 12)
 | id | Chapter | Title | Content summary |
@@ -66,6 +70,12 @@ Flags are stored in `state.flags`. Integers allowed for trust.
 - Ch3: + Rule 2; the street is cyclic.
 - Ch4: + Ada's name; Rule 3.
 - Do not show the word "LANTERN" before Ch.4 (Tamsin's notes). Do not show "Draft 41" before Ch.6.
+
+## Chapter 3 facts
+- 17 Alder Row: sold by Lorna (agent Halden & Cross); furniture sheeted; spare key left "with the elder of the two" (Ellis).
+- Breakfast 2005: Mum at the stove end, Dad's empty chair by the window (away at sea, paper on the seat), Ellis by the door behind the cereal box, Ada (5) on the wall side on her crown cushion ("throne").
+- Height chart Sept 2005: Ellis 141 cm, Ada 104 cm.
+- Answering machine: message 1 Lorna, 6:52 pm Thursday; message 2 Ada, 7:15 pm ("It's Mum's sixtieth, Ellis."). Ellis's reply is withheld until phone_3/phone_4.
 
 ## Recurring objects (and their late meaning)
 - **The second mug** in 4C (Ada's, chipped). Revisit: she used to stay over Thursdays.
