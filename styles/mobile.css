@@ -3,25 +3,26 @@
   .prompt { bottom: calc(30% + var(--safe-b)); }
   .menu button { min-height: 48px; }
 }
-@media (max-height: 520px) {
-  :root { font-size: calc(14px * var(--ui-scale)); }
-  .logo { margin-bottom: 1rem; }
-  .logo .l2 { font-size: clamp(2rem, 6vw, 3.4rem); }
-  .menu button { padding-top: 0.3rem; padding-bottom: 0.3rem; }
-  .journal { grid-template-columns: 150px 1fr; height: 100%; }
-  .journal nav button { min-height: 36px; padding: 0.4rem 0.8rem; }
-  .journal .detail { padding: 0.9rem 1rem; }
-  .sheet-head { padding: 0.6rem 1rem; }
-  .sheet-head h2 { font-size: 1.2rem; }
-  .sheet-body { padding: 0.6rem 1rem; }
-  .slot { min-height: 110px; padding: 0.7rem; }
-  .dialogue .line { min-height: 2.2em; font-size: calc(1rem * var(--sub-scale)); }
-  .dialogue .box { padding: 0.6rem 0.9rem 0.7rem; }
-  .dialogue .choice { min-height: 40px; padding: 0.35rem 0.6rem; }
-  .paper { padding: 1.2rem 1.4rem; }
-  .dial .val { height: 56px; font-size: 1.9rem; }
-  .pause { gap: 1.4rem; }
-}
+/* Short screens: html.compact is set by src/utils/orientation.js from the
+   usable height, so it also applies when a portrait phone shows the rotated view. */
+html.compact { font-size: calc(14px * var(--ui-scale)); }
+html.compact .logo { margin-bottom: 1rem; }
+html.compact .logo .l2 { font-size: clamp(2rem, 6vw, 3.4rem); }
+html.compact .menu button { padding-top: 0.25rem; padding-bottom: 0.25rem; min-height: 40px; }
+html.compact .title-foot { left: auto; right: calc(1rem + var(--safe-r)); }
+html.compact .journal { grid-template-columns: 150px 1fr; height: 100%; }
+html.compact .journal nav button { min-height: 36px; padding: 0.4rem 0.8rem; }
+html.compact .journal .detail { padding: 0.9rem 1rem; }
+html.compact .sheet-head { padding: 0.6rem 1rem; }
+html.compact .sheet-head h2 { font-size: 1.2rem; }
+html.compact .sheet-body { padding: 0.6rem 1rem; }
+html.compact .slot { min-height: 110px; padding: 0.7rem; }
+html.compact .dialogue .line { min-height: 2.2em; font-size: calc(1rem * var(--sub-scale)); }
+html.compact .dialogue .box { padding: 0.6rem 0.9rem 0.7rem; }
+html.compact .dialogue .choice { min-height: 40px; padding: 0.35rem 0.6rem; }
+html.compact .paper { padding: 1.2rem 1.4rem; }
+html.compact .dial .val { height: 56px; font-size: 1.9rem; }
+html.compact .pause { gap: 1.4rem; }
 @media (max-width: 760px) {
   .title { grid-template-columns: 1fr; }
   .slots { grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }

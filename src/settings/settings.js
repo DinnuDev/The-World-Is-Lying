@@ -8,7 +8,7 @@ export const DEFAULT_KEYS = {
 };
 
 export const DEFAULTS = {
-  masterVolume: 0.8, musicVolume: 0.6, sfxVolume: 0.8, dialogueVolume: 0.9, ambienceVolume: 0.7,
+  masterVolume: 0.8, musicOn: true, musicVolume: 0.6, sfxVolume: 0.8, dialogueVolume: 0.9, ambienceVolume: 0.7,
   brightness: 1, quality: 'auto', textSize: 1, subtitleSize: 1, uiScale: 1,
   cameraSensitivity: 1, invertY: false, reducedMotion: false, highContrast: false,
   captions: true, dyslexiaSpacing: false, rotatePortrait: true, touchControls: 'auto',

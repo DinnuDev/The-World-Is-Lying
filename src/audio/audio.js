@@ -51,7 +51,7 @@ class AudioEngine {
     const s = settings.values;
     const t = this.ctx.currentTime;
     this.master.gain.setTargetAtTime(this.muted ? 0 : s.masterVolume, t, 0.05);
-    this.bus.music.gain.setTargetAtTime(s.musicVolume * 0.5, t, 0.05);
+    this.bus.music.gain.setTargetAtTime(s.musicOn === false ? 0 : s.musicVolume * 0.5, t, 0.05);
     this.bus.sfx.gain.setTargetAtTime(s.sfxVolume, t, 0.05);
     this.bus.dialogue.gain.setTargetAtTime(s.dialogueVolume * 0.6, t, 0.05);
     this.bus.ambience.gain.setTargetAtTime(s.ambienceVolume, t, 0.05);

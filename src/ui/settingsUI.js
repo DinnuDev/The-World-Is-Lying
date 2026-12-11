@@ -36,8 +36,9 @@ export function openSettings(ui) {
     const list = h('div.settings');
     if (current === 'Audio') {
       list.append(
+        toggle('musicOn', 'Music', 'Turn the background music off or on. Sound effects and voices stay on.'),
         slider('masterVolume', 'Master volume', null, 0, 1, 0.05),
-        slider('musicVolume', 'Music', null, 0, 1, 0.05),
+        slider('musicVolume', 'Music volume', null, 0, 1, 0.05),
         slider('sfxVolume', 'Sound effects', null, 0, 1, 0.05),
         slider('dialogueVolume', 'Dialogue', 'Voices are murmured; every line is subtitled.', 0, 1, 0.05),
         slider('ambienceVolume', 'Ambience', null, 0, 1, 0.05),

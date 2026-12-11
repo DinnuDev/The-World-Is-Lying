@@ -29,6 +29,10 @@ export function update() {
     rotated = want;
     app.classList.toggle('rotated', rotated);
   }
+  // Short screens (including a rotated portrait phone, whose usable height is
+  // its width) get the compact layout. Media queries can't see the rotation.
+  const effH = rotated ? innerWidth : innerHeight;
+  document.documentElement.classList.toggle('compact', effH <= 520);
   bus.emit('layout:changed', { rotated });
 }
 

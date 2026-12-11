@@ -21,15 +21,21 @@
 }
 .overlay {
   position: absolute; inset: 0; display: grid; place-items: center;
+  grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
   background: rgba(8,10,12,0.72);
   animation: fadeIn var(--t-med) var(--ease);
   padding: calc(1rem + var(--safe-t)) calc(1rem + var(--safe-r)) calc(1rem + var(--safe-b)) calc(1rem + var(--safe-l));
 }
+/* Anything shown in an overlay fits inside it; tall content scrolls instead of
+   pushing its buttons off the screen (small landscape phones). */
+.overlay > * { max-height: 100%; max-width: 100%; min-height: 0; }
+.overlay > .panel:not(.sheet), .overlay > .pause { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Title / main menu ---------- */
-.title { display: grid; grid-template-columns: minmax(280px, 40%) 1fr; align-items: center;
+.title { display: grid; grid-template-columns: minmax(280px, 40%) 1fr; align-items: center; overflow-y: auto;
   background: linear-gradient(90deg, rgba(10,12,15,0.92) 0%, rgba(10,12,15,0.55) 45%, rgba(10,12,15,0) 75%); }
 .logo { font-family: var(--serif); font-weight: 400; line-height: 0.95; margin: 0 0 2.2rem; }
 .logo .l1 { display: block; font-size: clamp(1rem, 2.4vw, 1.5rem); letter-spacing: 0.5em; color: var(--paper-2); }
@@ -51,11 +57,11 @@
 .title-foot { position: absolute; left: calc(2rem + var(--safe-l)); bottom: calc(1rem + var(--safe-b)); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.12em; }
 
 /* ---------- Generic sheet (settings, archive, chapter select, slots) ---------- */
-.sheet { width: min(920px, 100%); max-height: 100%; display: grid; grid-template-rows: auto 1fr auto; animation: rise var(--t-med) var(--ease); }
-.sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--line); }
+.sheet { width: min(920px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden; animation: rise var(--t-med) var(--ease); }
+.sheet-head { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--line); }
 .sheet-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; }
-.sheet-body { overflow: auto; padding: 1rem 1.4rem; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
-.sheet-foot { display: flex; gap: 0.6rem; justify-content: flex-end; padding: 0.8rem 1.4rem; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; overflow: auto; padding: 1rem 1.4rem; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+.sheet-foot { flex: none; display: flex; gap: 0.6rem; justify-content: flex-end; padding: 0.8rem 1.4rem; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .tabs { display: flex; gap: 0.2rem; flex-wrap: wrap; }
 .tabs button { padding: 0.5rem 0.8rem; min-height: 40px; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid transparent; }
 .tabs button[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--amber); }

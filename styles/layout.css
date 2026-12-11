@@ -37,5 +37,8 @@
   transition: opacity 700ms ease;
 }
 .fade.on { opacity: 1; pointer-events: auto; }
-#ui > .fade, #ui > .hud { pointer-events: none; }
+#ui > .fade, #ui > .hud, #ui > .touch { pointer-events: none; }
+/* HUD buttons sit above the touch zones so a tap on them never becomes a camera drag. */
+#ui > .hud { z-index: 12; }
+#ui > .overlay { z-index: 25; }
 #ui > .fade.on { pointer-events: auto; }

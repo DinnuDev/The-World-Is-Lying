@@ -4,6 +4,7 @@ import { h, clear } from '../utils/dom.js';
 import { audio } from '../audio/audio.js';
 import { listSlots, deleteSlot, SLOT_COUNT } from '../save/save.js';
 import { openSettings } from './settingsUI.js';
+import { settings } from '../settings/settings.js';
 import { CHAPTERS } from '../../data/chapters/index.js';
 
 function fmtTime(sec) { const m = Math.floor(sec / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; }
@@ -39,10 +40,11 @@ export class Menu {
       btn('Chapter Select', anyChapter ? null : 'Complete a chapter to unlock', () => this.chapterSelect(), !anyChapter),
       btn('Investigation Archive', null, () => this.archive()),
       btn('Settings', null, () => openSettings(this.ui)),
+      musicToggle(),
       btn('Credits', null, () => this.credits()),
       this.installEvt ? btn('Install App', 'Play offline, full screen', async () => { this.installEvt.prompt(); await this.installEvt.userChoice; this.installEvt = null; this.render(); }) : null,
     );
-    clear(this.el).append(h('div', logo, menu), h('div'), h('div.title-foot', 'v0.3 · Chapters 1–2 playable · Original work'));
+    clear(this.el).append(h('div', logo, menu), h('div'), h('div.title-foot', 'v0.5 · Chapters 1–3 playable · Original work'));
     // The logo revises itself while you aren't looking at it.
     clearInterval(this.revTimer);
     this.revTimer = setInterval(() => { if (!this.el) return clearInterval(this.revTimer); if (!this.el.matches(':hover')) this.rev.classList.toggle('shifted'); }, 4200);
@@ -151,6 +153,14 @@ function confirmInline(card, question, onYes, onNo) {
   return false;
 }
 
+// One-tap music switch, shared by the title menu and the pause menu.
+export function musicToggle() {
+  const label = () => `Music: ${settings.get('musicOn') === false ? 'Off' : 'On'}`;
+  const btn = h('button', { 'aria-pressed': String(settings.get('musicOn') !== false) }, label());
+  btn.onclick = () => { settings.set('musicOn', settings.get('musicOn') === false); btn.textContent = label(); btn.setAttribute('aria-pressed', String(settings.get('musicOn') !== false)); audio.sfx('ui'); };
+  return btn;
+}
+
 export function openPause(game) {
   const ui = game.ui;
   const s = game.state;
@@ -161,6 +171,7 @@ export function openPause(game) {
     b('Journal', () => game.openJournal()),
     b('Save now', async () => { await game.save('manual'); ui.toast({ kind: 'info', title: 'Saved', text: `Slot ${s.slot + 1}` }); ui.pop(layer); }),
     b('Restart from checkpoint', () => { ui.pop(layer); game.restartCheckpoint(); }),
+    musicToggle(),
     b('Settings', () => openSettings(ui)),
     b('Quit to title', async () => { ui.pop(layer); await game.save('auto'); game.toTitle(); }),
   );
