@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0f1216">
+  <meta name="description" content="The World Is Lying — a psychological mystery about a city that keeps rewriting itself.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="World Is Lying">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <title>The World Is Lying</title>
+  <meta name="claude:search" content="A playable 3D psychological mystery game in the browser. You explore a rain-soaked apartment and city street that rewrite themselves when you look away, read documents, talk to neighbours and solve observation puzzles. Third-person, landscape, keyboard, gamepad or touch controls. Narrative adventure in the style of an indie mystery.">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/ui.css">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <link rel="stylesheet" href="styles/accessibility.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="app" class="booting">
+    <canvas id="view" aria-label="Game view"></canvas>
+    <div id="ui" aria-live="polite"></div>
+    <div id="boot" class="boot">
+      <div class="boot-mark">THE WORLD IS LYING</div>
+      <div class="boot-bar"><span id="boot-progress"></span></div>
+      <div class="boot-msg" id="boot-msg">Loading</div>
+    </div>
+  </div>
+  <noscript><p class="noscript">The World Is Lying needs JavaScript and WebGL to run.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

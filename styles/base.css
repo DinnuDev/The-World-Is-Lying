@@ -1,0 +1,52 @@
+/* Design tokens and resets */
+:root {
+  --ink: #0f1216;
+  --ink-2: #171b21;
+  --ink-3: #222831;
+  --paper: #ece7dd;
+  --paper-2: #d9d2c4;
+  --paper-ink: #24211c;
+  --amber: #d8a35a;
+  --amber-dim: #8c6a3d;
+  --blue: #7c93a6;
+  --green: #7f9580;
+  --crimson: #b4372f;
+  --concrete: #8a8c8e;
+  --muted: #9aa1a8;
+  --line: rgba(236, 231, 221, 0.14);
+  --line-strong: rgba(236, 231, 221, 0.32);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ui-scale: 1;
+  --text-scale: 1;
+  --sub-scale: 1;
+  --brightness: 1;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-med: 320ms;
+  font-size: calc(16px * var(--ui-scale));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--amber); outline-offset: 3px;
+}
+input, select { font: inherit; }
+.hidden { display: none !important; }
+.noscript { padding: 2rem; font-family: var(--serif); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

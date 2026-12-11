@@ -1,0 +1,32 @@
+/* Touch / small screens (landscape-first) */
+@media (pointer: coarse) {
+  .prompt { bottom: calc(30% + var(--safe-b)); }
+  .menu button { min-height: 48px; }
+}
+@media (max-height: 520px) {
+  :root { font-size: calc(14px * var(--ui-scale)); }
+  .logo { margin-bottom: 1rem; }
+  .logo .l2 { font-size: clamp(2rem, 6vw, 3.4rem); }
+  .menu button { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+  .journal { grid-template-columns: 150px 1fr; height: 100%; }
+  .journal nav button { min-height: 36px; padding: 0.4rem 0.8rem; }
+  .journal .detail { padding: 0.9rem 1rem; }
+  .sheet-head { padding: 0.6rem 1rem; }
+  .sheet-head h2 { font-size: 1.2rem; }
+  .sheet-body { padding: 0.6rem 1rem; }
+  .slot { min-height: 110px; padding: 0.7rem; }
+  .dialogue .line { min-height: 2.2em; font-size: calc(1rem * var(--sub-scale)); }
+  .dialogue .box { padding: 0.6rem 0.9rem 0.7rem; }
+  .dialogue .choice { min-height: 40px; padding: 0.35rem 0.6rem; }
+  .paper { padding: 1.2rem 1.4rem; }
+  .dial .val { height: 56px; font-size: 1.9rem; }
+  .pause { gap: 1.4rem; }
+}
+@media (max-width: 760px) {
+  .title { grid-template-columns: 1fr; }
+  .slots { grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }
+  .journal main { grid-template-columns: 40% 1fr; }
+  .newspaper .cols { column-count: 1; }
+}
+/* When the touch layout is active, push dialogue above the buttons is unnecessary: dialogue blocks movement. */
+.is-touch .dialogue { width: min(860px, calc(100% - 7rem)); }

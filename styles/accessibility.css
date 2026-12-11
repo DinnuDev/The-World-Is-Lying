@@ -1,0 +1,12 @@
+/* Accessibility modifiers toggled from settings */
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important;
+}
+.high-contrast { --line: rgba(255,255,255,0.4); --line-strong: rgba(255,255,255,0.8); --muted: #d0d4d8; }
+.high-contrast .prompt, .high-contrast .toast, .high-contrast .dialogue .box { background: #000; }
+.high-contrast .objective .text, .high-contrast .thought { text-shadow: 0 0 4px #000, 0 0 8px #000; }
+.dyslexia-spacing { letter-spacing: 0.03em; word-spacing: 0.12em; }
+.dyslexia-spacing .dialogue .line, .dyslexia-spacing .paper, .dyslexia-spacing .journal .detail { line-height: 1.8; }
+@media (prefers-reduced-motion: reduce) {
+  .logo .l2 .rev { transition: none; }
+}

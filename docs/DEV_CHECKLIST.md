@@ -1,0 +1,51 @@
+# Development Checklist
+
+Legend: ✅ done and tested · 🟡 done, partly tested · ⬜ not started
+
+## Phase 1 — Design
+- ✅ Narrative bible (story, timeline, characters, 12 chapters, 5 endings)
+- ✅ Continuity document (fixed facts, rules, flags, fragments)
+- ✅ Game design document (systems, UI, architecture, roadmap)
+
+## Phase 2 — Foundation
+- ✅ Bootstrap, boot screen, WebGL failure message
+- ✅ Renderer with quality tiers + adaptive resolution
+- ✅ Animated title screen (the window that changes when you look away)
+- 🟡 Landscape-first: fullscreen + orientation lock + rotated fallback (not tested on a real phone)
+- ✅ Third-person camera with wall/ceiling handling, player hides when camera is too close
+- ✅ Movement with acceleration, running, collision, floor heights (ramps/stairs)
+- ✅ Interaction system (facing, range, "only when unobserved" interactions)
+- ✅ Procedural audio: ambience, footsteps by surface, positional emitters, reverb per space, revision/memory sounds, generative piano
+
+## Phase 3 — Core systems
+- ✅ Reality engine: ordered ledgers, observation (frustum + wall line of sight), gates, anchoring, looping ledgers that advance once per look-away
+- 🟡 Drafts (Original/Altered/Forgotten/Reconstructed): engine + HUD indicator done; first used in Chapter 4 (not built)
+- ✅ Memory recovery with written scenes, anchors, journal entries
+- ✅ Dialogue: node graph, conditions, choices with tone, trust flags
+- ✅ Action script language (30+ actions)
+- ✅ Puzzle framework: dial, order, assign widgets, 3-tier hints, feedback
+- ✅ Journal: evidence, people, places, memories, questions, rules (entries grow with flags)
+- ✅ Inventory, objectives (including objectives the world revises)
+- ✅ Save system: 3 slots, autosave, checkpoints, manual save, checksums, backup recovery, versioned migrations, storage fallbacks
+- ✅ Settings: audio buses, quality, brightness, UI/text/subtitle scale, text speed, captions, reduced motion, high contrast, spacing, key remapping, touch mode
+- 🟡 Touch controls (tested via code paths only, not on a device)
+- 🟡 Gamepad (standard mapping; not tested with hardware)
+- ✅ Achievements + investigation archive; chapter select
+- ✅ PWA: manifest, icons, versioned service worker, per-chapter caching, update notice
+- 🟡 Asset availability manager (`src/core/assets.js`) — no UI for it yet
+
+## Phase 4 — Campaign
+- ✅ Ch1 The Ordinary Day — flat 4C, landing, impossible stairwell, platform. Drawer puzzle (740), longer hallway, kitchen ⇄ green room, mirror door puzzle, phone call, Rafael, Tilly (Rule 1). Automated playthrough passes.
+- ✅ Ch2 The Street That Moves — Linden Street, Pereira, Rafael in uniform, baker, Tilly (Rule 2), three-arch "junction song" puzzle, arrival at 17 Alder Row. Automated playthrough passes.
+- ⬜ Ch3 The House With No Owner  ⬜ Ch4  ⬜ Ch5  ⬜ Ch6  ⬜ Ch7  ⬜ Ch8  ⬜ Ch9  ⬜ Ch10  ⬜ Ch11  ⬜ Ch12
+
+## Phase 5 — Endings
+- 🟡 Ending player (sequence + epilogue + archive unlock) implemented; no ending content yet.
+
+## Phase 6/7 — Polish, QA
+- ⬜ Real-device mobile testing (iOS Safari, Android Chrome), Firefox, Safari desktop
+- ⬜ New Game Plus content (flag exists in state; no extra content yet)
+- ⬜ Audio mix pass, lighting pass for Linden Street
+
+## Exact next step
+Build **Chapter 3 — The House With No Owner** in `data/chapters/ch03/` (copy the ch02 folder shape), following the bible: 17 Alder Row interior (hall, kitchen, living room, upstairs green bedroom), answering machine with Lorna's voice, the "Kitchen Table" assignment puzzle (use the existing `assign` widget; clues: height chart, cereal box, child's drawing), memories `breakfast` and `phone_2`, Rule 3 from Tilly, ending on the ADA name tag on the top bunk. Then set `available: true` for ch03 in `data/chapters/index.js`, add its loader, run `node tools/build-asset-manifest.mjs`, and extend the QA script.
