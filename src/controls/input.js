@@ -137,7 +137,8 @@ export class TouchControls {
     document.getElementById('app').classList.toggle('is-touch', show);
   }
   setVisible(v) { this.el.style.visibility = v ? '' : 'hidden'; }
-  setReady(v) { this.btnInteract.classList.toggle('ready', v); }
+  // The big button names what it will do (Talk, Open, Read...).
+  setReady(it) { this.btnInteract.classList.toggle('ready', !!it); const t = it ? (it.label || 'Use') : 'Use'; if (this.btnInteract.textContent !== t) this.btnInteract.textContent = t; }
   local(e) {
     // Convert client coordinates into the (possibly rotated) app frame.
     const app = document.getElementById('app');

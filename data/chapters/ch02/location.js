@@ -124,3 +124,19 @@ export const linden = {
   ],
   onArrive: null,
 };
+
+// ---- Dressing: weather, awnings, street furniture.
+linden.sky = { top: 0x6b7c8c, horizon: 0xb9c3ca, center: [0, 0, -25] };
+linden.rain = { count: 1100, area: 20, height: 9 };
+linden.envIntensity = 0.6;
+linden.props.push(
+  { type: 'awning', x: -4.85, y: 2.55, z: -3.6, rot: 90, w: 3.2, d: 1.2, color: 0x2b3a55, stripe: 0xd9d0bd },
+  { type: 'awning', x: 4.85, y: 2.55, z: -9.0, rot: 270, w: 3.0, d: 1.2, color: 0x7a1f1a, stripe: 0xe8c48a },
+  { type: 'planter', x: -4.5, z: -6.2, rot: 90, w: 1.0 },
+  { type: 'planter', x: 4.5, z: -11.6, rot: 270, w: 1.0, leaves: 0x5a7a40 },
+  { type: 'bin', x: 4.4, z: -5.4 }, { type: 'bin', x: -4.4, z: -24.5 }, { type: 'bin', x: 4.4, z: -45.5 },
+  ...[-17, -20, -23, -31.5, -34.5, -38, -47, -51].map((z, i) => ({ type: 'bollard', x: i % 2 ? 3.7 : -3.7, z })),
+  { type: 'puddle', x: 1.2, z: -2.4, w: 1.6, d: 1.0 }, { type: 'puddle', x: -1.6, z: -12.0, w: 1.2, d: 0.8 },
+  { type: 'puddle', x: 0.8, z: -21.5, w: 1.8, d: 1.1 }, { type: 'puddle', x: -1.0, z: -36.0, w: 1.4, d: 0.9 }, { type: 'puddle', x: 1.5, z: -49.0, w: 1.3, d: 0.8 },
+  { type: 'planter', x: -1.6, z: -55.2, w: 1.1 }, { type: 'planter', x: 1.6, z: -55.2, w: 1.1, leaves: 0x5a7a40 },
+);

@@ -2,6 +2,7 @@
 // every prop and location to keep draw state changes and memory low.
 import * as THREE from 'three';
 import { texture } from './textures.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const cache = new Map();
 
@@ -54,6 +55,14 @@ const geoCache = new Map();
 export function boxGeo(w, h, d) {
   const key = `box:${w}:${h}:${d}`;
   if (!geoCache.has(key)) geoCache.set(key, new THREE.BoxGeometry(w, h, d));
+  return geoCache.get(key);
+}
+// Boxes with softly rounded edges: catch highlights along every edge, which
+// makes furniture read as built objects rather than blocks.
+export function roundBoxGeo(w, h, d, r = null) {
+  const rad = r ?? Math.min(0.03, Math.min(w, h, d) * 0.22);
+  const key = `rbox:${w}:${h}:${d}:${rad}`;
+  if (!geoCache.has(key)) geoCache.set(key, rad < 0.004 ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, 2, rad));
   return geoCache.get(key);
 }
 export function cylGeo(rt, rb, h, seg = 12) {

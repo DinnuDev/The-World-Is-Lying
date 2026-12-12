@@ -2,7 +2,7 @@
 // Every element may carry a `when` condition; Location.refresh() re-evaluates
 // them so the reality engine can revise rooms without rebuilding geometry.
 import * as THREE from 'three';
-import { Reflector } from 'three/addons/Reflector.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 import { Collision } from './collision.js';
 import { buildProp } from './props.js';
 import { surface, mat, scaleUV, boxGeo } from '../rendering/materials.js';
@@ -51,6 +51,8 @@ export class Location {
     for (const em of d.emitters || []) { const e = this.entry(em.when); e.emitters.push(em); this.emitters.push({ def: em, entry: e }); }
     for (const m of d.mirrors || []) this.buildMirror(m);
     for (const b of d.colliders || []) this.addBox(rectOf(b), this.entry(b.when), b.wall !== false);
+    if (d.sky) this.buildSky(d.sky);
+    if (d.rain) this.buildRain(d.rain);
     // Global light.
     const amb = d.ambient || { sky: 0xbfc8d0, ground: 0x3a3028, intensity: 0.6 };
     this.group.add(new THREE.HemisphereLight(amb.sky, amb.ground, amb.intensity));
@@ -117,14 +119,27 @@ export class Location {
         if (y0 === 0) {
           // Skirting board and collider for full-height segments.
           const sk = new THREE.Mesh(boxGeo(1, 1, 1), skirt);
-          sk.scale.set(horiz ? len : 0.02, 0.1, horiz ? 0.02 : len);
-          sk.position.set(horiz ? mid : (side === 'w' ? x0 + inset + 0.01 : x1 - inset - 0.01), by + 0.05, horiz ? (side === 'n' ? z0 + inset + 0.01 : z1 - inset - 0.01) : mid);
+          sk.scale.set(horiz ? len : 0.03, 0.13, horiz ? 0.03 : len);
+          sk.position.set(horiz ? mid : (side === 'w' ? x0 + inset + 0.01 : x1 - inset - 0.01), by + 0.065, horiz ? (side === 'n' ? z0 + inset + 0.015 : z1 - inset - 0.015) : mid);
           this.add(sk, e);
           const box = horiz
             ? { x0: s0, x1: s1, z0: side === 'n' ? z0 - 0.02 : z1 - WALL_T, z1: side === 'n' ? z0 + WALL_T : z1 + 0.02 }
             : { z0: s0, z1: s1, x0: side === 'w' ? x0 - 0.02 : x1 - WALL_T, x1: side === 'w' ? x0 + WALL_T : x1 + 0.02 };
           this.addBox(box, e, true);
         }
+      }
+      // Cornice along the top of interior walls.
+      if (!r.exterior && r.cornice !== false && !r.open?.includes(side)) {
+        const len = a1 - a0, cm = mat(r.cornice ?? 0xe6e1d6, { rough: 0.55 });
+        const cn = new THREE.Mesh(boxGeo(1, 1, 1), cm);
+        const off = WALL_T / 2 + 0.035;
+        cn.scale.set(horiz ? len : 0.07, 0.09, horiz ? 0.07 : len);
+        cn.position.set(horiz ? (a0 + a1) / 2 : (side === 'w' ? x0 + off : x1 - off), by + h - 0.045, horiz ? (side === 'n' ? z0 + off : z1 - off) : (a0 + a1) / 2);
+        this.add(cn, e);
+        const cn2 = new THREE.Mesh(boxGeo(1, 1, 1), cm);
+        cn2.scale.set(horiz ? len : 0.035, 0.035, horiz ? 0.035 : len);
+        cn2.position.set(horiz ? (a0 + a1) / 2 : (side === 'w' ? x0 + off + 0.05 : x1 - off - 0.05), by + h - 0.012, horiz ? (side === 'n' ? z0 + off + 0.05 : z1 - off - 0.05) : (a0 + a1) / 2);
+        this.add(cn2, e);
       }
       // Door frames (jambs) cover the gap between neighbouring rooms' walls.
       for (const o of ops) {
@@ -196,7 +211,7 @@ export class Location {
   buildNPC(n) {
     const e = this.entry(n.when);
     const fig = new Figure(LOOKS[n.look] || LOOKS.stranger);
-    fig.root.position.set(n.x, 0, n.z);
+    fig.root.position.set(n.x, n.y ?? 0, n.z);
     fig.root.rotation.y = ((n.rot || 0) * Math.PI) / 180;
     this.add(fig.root, e);
     const npc = { def: n, fig, baseRot: fig.root.rotation.y, entry: e };
@@ -274,7 +289,43 @@ export class Location {
     return null;
   }
 
-  update(dt) {
+  // Gradient sky dome for exterior locations (not fogged, so it stays clear).
+  buildSky({ top = 0x6d7f90, horizon = 0xc4ccd2, center = [0, 0, 0] }) {
+    const g = new THREE.SphereGeometry(90, 24, 12);
+    const col = []; const a = new THREE.Color(top), b = new THREE.Color(horizon), c = new THREE.Color();
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const t = Math.max(0, pos.getY(i) / 90); c.copy(b).lerp(a, Math.pow(t, 0.6)); col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+    m.position.set(...center); m.renderOrder = -1;
+    this.group.add(m);
+  }
+  // Light rain: streaks recycled inside a box that follows the camera.
+  buildRain({ count = 900, area = 18, height = 10, color = 0xc8d2dc } = {}) {
+    const n = this.opts.low ? Math.round(count * 0.4) : count;
+    const pos = new Float32Array(n * 6);
+    this.rainSeeds = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { this.rainSeeds[i * 3] = Math.random() * area - area / 2; this.rainSeeds[i * 3 + 1] = Math.random() * height; this.rainSeeds[i * 3 + 2] = Math.random() * area - area / 2; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    this.rain = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.35, depthWrite: false }));
+    this.rain.frustumCulled = false; this.rainArea = area; this.rainH = height;
+    this.group.add(this.rain);
+  }
+  updateRain(dt, cx, cz) {
+    if (!this.rain) return;
+    const p = this.rain.geometry.attributes.position.array, sd = this.rainSeeds, A = this.rainArea, H = this.rainH;
+    for (let i = 0; i < sd.length / 3; i++) {
+      sd[i * 3 + 1] -= dt * 9; if (sd[i * 3 + 1] < 0) sd[i * 3 + 1] += H;
+      let x = sd[i * 3] + cx, z = sd[i * 3 + 2] + cz;
+      x = cx + ((((x - cx) + A / 2) % A) + A) % A - A / 2; z = cz + ((((z - cz) + A / 2) % A) + A) % A - A / 2;
+      const y = sd[i * 3 + 1];
+      p.set([x, y, z, x - 0.03, y + 0.35, z], i * 6);
+    }
+    this.rain.geometry.attributes.position.needsUpdate = true;
+  }
+
+  update(dt, cam) {
+    if (cam) this.updateRain(dt, cam.x, cam.z);
     for (const door of this.doors) {
       const t = door.target ?? 0;
       if (Math.abs(door.openAmt - t) > 0.001) {

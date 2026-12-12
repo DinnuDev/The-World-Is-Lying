@@ -5,6 +5,7 @@ import { audio } from '../audio/audio.js';
 import { listSlots, deleteSlot, SLOT_COUNT } from '../save/save.js';
 import { openSettings } from './settingsUI.js';
 import { settings } from '../settings/settings.js';
+import { openGuide, openHint } from './helpUI.js';
 import { CHAPTERS } from '../../data/chapters/index.js';
 
 function fmtTime(sec) { const m = Math.floor(sec / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; }
@@ -171,6 +172,8 @@ export function openPause(game) {
     b('Journal', () => game.openJournal()),
     b('Save now', async () => { await game.save('manual'); ui.toast({ kind: 'info', title: 'Saved', text: `Slot ${s.slot + 1}` }); ui.pop(layer); }),
     b('Restart from checkpoint', () => { ui.pop(layer); game.restartCheckpoint(); }),
+    b('What now? (hint)', () => { ui.pop(layer); openHint(game); }),
+    b('How to play', () => { ui.pop(layer); openGuide(ui); }),
     musicToggle(),
     b('Settings', () => openSettings(ui)),
     b('Quit to title', async () => { ui.pop(layer); await game.save('auto'); game.toTitle(); }),

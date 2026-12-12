@@ -27,6 +27,8 @@
   white-space: nowrap;
 }
 .prompt.on { opacity: 1; }
+.hud > .prompt.on { pointer-events: auto; cursor: pointer; }
+.is-touch .prompt { padding: 0.7rem 1.1rem; min-height: 48px; border-color: var(--amber); }
 .prompt .verb { color: var(--amber); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; }
 .caption {
   position: absolute; left: 50%; bottom: calc(26% + var(--safe-b)); transform: translateX(-50%);
@@ -73,8 +75,8 @@
 .touch .stick.active { opacity: 1; }
 .touch .knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(236,231,221,0.55); }
 .touch .tbtn { position: absolute; pointer-events: auto; border-radius: 50%; display: grid; place-items: center; background: rgba(15,18,22,0.5); border: 1px solid rgba(236,231,221,0.35); color: var(--paper); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; touch-action: none; user-select: none; -webkit-user-select: none; }
-.touch .tbtn.interact { width: 76px; height: 76px; right: calc(1.4rem + var(--safe-r)); bottom: calc(1.6rem + var(--safe-b)); border-color: var(--amber); color: var(--amber); }
+.touch .tbtn.interact { width: 84px; height: 84px; font-size: 0.7rem; right: calc(1.4rem + var(--safe-r)); bottom: calc(1.6rem + var(--safe-b)); border-color: var(--amber); color: var(--amber); }
 .touch .tbtn.interact.ready { background: rgba(216,163,90,0.25); }
-.touch .tbtn.run { width: 54px; height: 54px; right: calc(6.8rem + var(--safe-r)); bottom: calc(1.2rem + var(--safe-b)); }
+.touch .tbtn.run { width: 60px; height: 60px; right: calc(6.8rem + var(--safe-r)); bottom: calc(1.2rem + var(--safe-b)); }
 .touch .tbtn.run.on { border-color: var(--paper); background: rgba(236,231,221,0.2); }
 .touch .tbtn:active { transform: scale(0.95); }

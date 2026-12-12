@@ -33,6 +33,9 @@ export class HUD {
         h('button', { 'aria-label': 'Pause', title: 'Pause (Esc)', html: ICON.pause, onclick: () => bus.emit('hud:open', 'pause') }),
       ),
     );
+    // The prompt itself is a button: tap or click it to use the thing it names.
+    this.promptEl.setAttribute('role', 'button');
+    this.promptEl.addEventListener('pointerdown', (e) => { if (!this.promptEl.classList.contains('on')) return; e.preventDefault(); e.stopPropagation(); input.queue.add('interact'); });
     this.badge = h('span.badge.hidden');
     this.bJournal.append(this.badge);
     bus.on('caption', ({ text, dir }) => this.caption(text, dir));
@@ -49,8 +52,7 @@ export class HUD {
   setPrompt(it) {
     if (!it) { this.promptEl.classList.remove('on'); return; }
     const dev = input.lastDevice;
-    this.promptKey.textContent = dev === 'gamepad' ? 'A' : dev === 'touch' ? 'Use' : keyName(settings.values.keys.interact);
-    this.promptKey.classList.toggle('hidden', dev === 'touch');
+    this.promptKey.textContent = dev === 'gamepad' ? 'A' : dev === 'touch' ? 'Tap' : keyName(settings.values.keys.interact);
     this.promptVerb.textContent = it.label || 'Inspect';
     this.promptName.textContent = it.name || '';
     this.promptEl.classList.add('on');

@@ -102,7 +102,8 @@ export const alder = {
     { type: 'rug', x: -3.8, z: -3.0, w: 2.6, d: 1.8, color: 0x6a5a45 },
     { type: 'block', x: -3.6, y: 0, z: -5.6, w: 1.4, h: 0.9, d: 0.6, color: SHEET, interact: { label: 'Look', name: 'Sheeted bureau', y: 0.9, r: 1.3, actions: [{ say: 'The bureau drawers are empty except for one thing, slid flat at the back where a child would hide treasure.' }, { doc: 'drawing' }, { once: 'ch3.clue_drawing', do: [{ inc: 'ch3.clues' }] }] } },
     { type: 'block', x: -1.6, y: 0, z: -5.7, w: 0.9, h: 1.0, d: 0.5, color: 0x5a4a3a },
-    { type: 'window', x: -4.2, y: 1.5, z: -0.08, rot: 180, w: 1.4, h: 1.2 },
+    { type: 'window', x: -4.2, y: 1.5, z: -0.08, rot: 180, w: 1.4, h: 1.2, curtain: 0x8a7a50 },
+    { type: 'pictureFrame', x: -1.07, y: 1.6, z: -4.4, rot: 270, w: 0.5, h: 0.4, art: 3 },
     ...[5, 9, 12, 16].flatMap((age, i) => [
       { type: 'frame', x: -6.43, y: 1.55, z: -1.4 - i * 1.0, rot: 90, w: 0.4, h: 0.5, tex: tex.photo(age, false), when: { not: remembered },
         interact: { label: 'Look', name: `Photograph (age ${age})`, y: 1.55, r: 1.1, actions: [{ doc: `photo_${age}` }, { once: 'ch3.saw_photos', do: [{ question: 'q_gap' }] }] } },
@@ -116,7 +117,7 @@ export const alder = {
     { type: 'cabinet', x: 1.6, y: 1.55, z: -6.42, rot: 0, w: 0.9, h: 0.6, color: 0xd8cfb9, interact: { label: 'Open', name: 'Cupboard', y: 1.5, r: 1.3, actions: [{ doc: 'cereal' }, { once: 'ch3.clue_cereal', do: [{ inc: 'ch3.clues' }] }] } },
     { type: 'frame', x: 1.6, y: 1.45, z: -6.3, rot: 0, w: 0.2, h: 0.28, tex: tex.cereal(), color: 0xe0b440 },
     { type: 'wallClock', x: 6.43, z: -5.4, rot: 270, hh: 7, mm: 40, y: 1.9, interact: { label: 'Look', name: 'Kitchen clock', y: 1.9, r: 1.6, actions: [{ say: 'Twenty to eight. Stopped. Every clock you own has learned the same trick.' }] } },
-    { type: 'window', x: 6.43, y: 1.5, z: -3.6, rot: 270, w: 1.4, h: 1.2 },
+    { type: 'window', x: 6.43, y: 1.5, z: -3.6, rot: 270, w: 1.4, h: 1.2, curtain: 0xd9c9a0 },
     { type: 'radiator', x: 6.38, z: -2.0, rot: 270 },
     { type: 'frame', x: 3.0, y: 1.5, z: -1.08, rot: 180, w: 0.4, h: 0.5, color: 0xd8cfb9, tex: tex.agentLetter(), interact: { label: 'Read', name: 'Note on the wall', y: 1.5, r: 1.2, actions: [{ doc: 'rota' }] } },
     // ---------------- Stairs and landing
@@ -131,7 +132,7 @@ export const alder = {
     { type: 'table', x: -2.6, y: UP, z: -17.1, w: 1.0, d: 0.5, h: 0.7, color: 0xc9b07a },
     { type: 'chair', x: -2.6, y: UP, z: -16.5, rot: 180, color: 0xc9b07a },
     { type: 'rug', x: -3.2, y: UP + 0.005, z: -15.5, w: 2.0, d: 1.6, color: 0x8a7a50 },
-    { type: 'window', x: -3.2, y: UP + 1.5, z: -13.58, rot: 180, w: 1.2, h: 1.1 },
+    { type: 'window', x: -3.2, y: UP + 1.5, z: -13.58, rot: 180, w: 1.2, h: 1.1, curtain: 0xe0b440 },
     { type: 'wallClock', x: -5.43, y: UP + 1.9, z: -17.0, rot: 90, hh: 7, mm: 40 },
     { type: 'boxes', x: -1.6, y: UP, z: -14.1 },
   ],

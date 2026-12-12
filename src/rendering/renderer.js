@@ -1,5 +1,6 @@
 // WebGL renderer setup, quality tiers and adaptive resolution.
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { bus } from '../core/events.js';
 import { settings } from '../settings/settings.js';
 
@@ -26,9 +27,9 @@ export class Renderer {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: this.tier.antialias, powerPreference: 'high-performance', stencil: false });
     this.r.outputColorSpace = THREE.SRGBColorSpace;
     this.r.toneMapping = THREE.ACESFilmicToneMapping;
-    this.r.toneMappingExposure = 1.0;
+    this.r.toneMappingExposure = 1.08;
     this.r.shadowMap.enabled = this.tier.shadows;
-    this.r.shadowMap.type = THREE.PCFShadowMap;
+    this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scale = 1;
     this.frameTimes = [];
     this.lastAdapt = 0;
@@ -65,6 +66,13 @@ export class Renderer {
     const avg = this.frameTimes.reduce((a, b) => a + b, 0) / this.frameTimes.length;
     if (avg > 26 && this.scale > 0.55) { this.scale = Math.max(0.55, this.scale - 0.15); this.lastAdapt = now; this.resize(); }
     else if (avg < 15 && this.scale < 1) { this.scale = Math.min(1, this.scale + 0.1); this.lastAdapt = now; this.resize(); }
+  }
+  // A soft studio environment map: gives every material gentle reflections and
+  // bounce light, so surfaces read as wood, cloth, metal and tile instead of
+  // flat colour. Generated once, procedurally (no image files).
+  environment() {
+    if (!this.env) { const pm = new THREE.PMREMGenerator(this.r); this.env = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
+    return this.env;
   }
   render(scene, camera) { this.r.render(scene, camera); }
 }

@@ -34,6 +34,13 @@ Legend: ✅ done and tested · 🟡 done, partly tested · ⬜ not started
 - ✅ PWA: manifest, icons, versioned service worker, per-chapter caching, update notice
 - 🟡 Asset availability manager (`src/core/assets.js`) — no UI for it yet
 
+## Phase 3b — Feel and polish (Dec 2026, from player feedback on mobile)
+- ✅ Characters rebuilt: capsule limbs with knees/elbows, lathe torso and coat, faces (eyes, brows, nose, ears, mouth), per-character hair, caps, hoods, glasses, scarves; two-joint walk/run and idle animation
+- ✅ World: rounded-edge furniture, cornices, thicker skirting, curtains, framed pictures, environment-map lighting, soft shadows (high tier), sky dome and rain outdoors, awnings, bins, bollards, planters, puddles on Linden Street
+- ✅ Interaction: tap the on-screen prompt to use things; the big touch button names the action; wider aiming on touch; camera follows behind you while walking (touch/gamepad)
+- ✅ Help: first-run "Before you start" controls guide; Pause → How to play; Pause → What now? (escalating hints per objective, `data/hints.js`); "Stuck?" nudge after 2.5 minutes on one goal
+- ✅ Music On/Off; overlays fit short screens; touch layer no longer blocks HUD buttons
+
 ## Phase 4 — Campaign
 - ✅ Ch1 The Ordinary Day — flat 4C, landing, impossible stairwell, platform. Drawer puzzle (740), longer hallway, kitchen ⇄ green room, mirror door puzzle, phone call, Rafael, Tilly (Rule 1). Automated playthrough passes.
 - ✅ Ch2 The Street That Moves — Linden Street, Pereira, Rafael in uniform, baker, Tilly (Rule 2), three-arch "junction song" puzzle, arrival at 17 Alder Row. Automated playthrough passes.

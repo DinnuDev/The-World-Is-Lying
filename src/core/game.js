@@ -24,11 +24,13 @@ import { Menu, openPause } from '../ui/menu.js';
 import { openJournal, openInventory } from '../ui/journalUI.js';
 import { audio } from '../audio/audio.js';
 import { settings } from '../settings/settings.js';
-import { writeSlot, readSlot } from '../save/save.js';
+import { writeSlot, readSlot, readMeta, writeMeta } from '../save/save.js';
+import { openGuide } from '../ui/helpUI.js';
 import { check } from '../narrative/flags.js';
 import { CHAPTERS, loadChapter } from '../../data/chapters/index.js';
 import { RULES } from '../../data/rules.js';
 import { requestLandscape, isRotated } from '../utils/orientation.js';
+import { dampAngle } from '../utils/math.js';
 
 const tmpV = new THREE.Vector3();
 
@@ -38,6 +40,8 @@ export class Game {
     this.storageMode = storageMode;
     this.renderer = new Renderer(canvas);
     this.scene = new THREE.Scene();
+    this.scene.environment = this.renderer.environment();
+    this.scene.environmentIntensity = 0.45;
     this.camera = new FollowCamera(1);
     this.player = new Player();
     this.ui = new UIManager(uiRoot);
@@ -114,8 +118,15 @@ export class Game {
       input.enabled = false;
       this.player.update(dt, { x: 0, y: 0 }, false, this.camera.forward(), this.location.collision, 'wood', (x, z) => this.location.heightAt(x, z));
     }
+    // Touch and gamepad: the camera drifts round behind you while you walk, so
+    // you don't have to steer it with a second thumb. Any manual look input
+    // pauses this for a moment.
+    if (look.dx || look.dy) this.lookIdle = 0; else this.lookIdle = (this.lookIdle || 0) + dt;
+    if (free && input.lastDevice !== 'keyboard' && settings.values.cameraFollow !== false && this.player.speed > 0.6 && this.lookIdle > 0.8 && !(input.move.y < -0.6 && Math.abs(input.move.x) < 0.4)) {
+      this.camera.yaw = dampAngle(this.camera.yaw, this.player.rot + Math.PI, 1.4, dt);
+    }
     this.camera.update(dt, this.player, this.location.collision, paused ? 0 : look.dx, paused ? 0 : look.dy);
-    this.location.update(dt);
+    this.location.update(dt, this.camera.cam.position);
     this.updateNPCs(dt);
     if (free) {
       this.reality.update(dt, this.ctx());
@@ -123,6 +134,14 @@ export class Game {
       this.updateZones();
       this.updateFocus();
       if (input.consume('interact') && this.focus) this.interact(this.focus);
+      // A gentle nudge if the same goal has been on screen for a while.
+      const ob = this.state.objective?.text;
+      if (ob !== this.objSeen) { this.objSeen = ob; this.objTimer = 0; }
+      this.objTimer = (this.objTimer || 0) + dt;
+      if (ob && this.objTimer > 150 && !this.state.flags[`nudge:${ob}`]) {
+        this.state.flags[`nudge:${ob}`] = true;
+        this.ui.toast({ kind: 'info', title: 'Stuck?', text: 'Open Pause and choose "What now?" for a hint about your current goal.' });
+      }
       this.autosaveTimer += dt;
       if (this.autosaveTimer > 90) { this.autosaveTimer = 0; this.save('auto'); }
     } else {
@@ -175,7 +194,8 @@ export class Game {
       const dx = it.x - p.x, dz = it.z - p.z, d = Math.hypot(dx, dz);
       if (d > it.r) continue;
       const facing = d < 0.5 ? 1 : (dx * fx + dz * fz) / d;
-      if (it.facing !== false && facing < 0.15) continue;
+      // On touch screens aiming is coarse, so anything roughly beside you counts.
+      if (it.facing !== false && facing < (input.lastDevice === 'touch' ? -0.3 : 0.15)) continue;
       let target = it;
       if (it.unobserved) {
         const seen = this.isPointObserved(it.x, it.y, it.z);
@@ -186,7 +206,7 @@ export class Game {
     }
     this.focus = best;
     this.ui.hud.setPrompt(best);
-    this.touch.setReady(!!best);
+    this.touch.setReady(best);
   }
 
   async interact(it) {
@@ -284,6 +304,7 @@ export class Game {
     this.scene.add(this.location.group);
     if (!this.player.obj.parent) this.scene.add(this.player.obj);
     this.scene.background = new THREE.Color(def.background ?? 0x0f1216);
+    this.scene.environmentIntensity = def.envIntensity ?? 0.45;
     this.scene.fog = def.fog ? new THREE.Fog(def.fog.color, def.fog.near, def.fog.far) : null;
     this.camera.maxY = def.cameraMaxY ?? 2.45;
     this.camera.dist = def.cameraDist ?? 3.1;
@@ -344,6 +365,8 @@ export class Game {
     await this.startPlay();
     await this.ui.fade(false, 900);
     await this.save('auto');
+    // First time anyone starts a game on this device: show the controls guide.
+    if (fresh && !(await readMeta('guideSeen', false))) { await openGuide(this.ui, { first: true }); writeMeta('guideSeen', true); }
     if (fresh && start.actions) await this.interact({ actions: start.actions, id: 'chapter-start' });
   }
 

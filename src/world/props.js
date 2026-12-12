@@ -2,17 +2,18 @@
 // material library, with a footprint used for collision. Props are original,
 // low-poly, and readable from the third-person camera.
 import * as THREE from 'three';
-import { mat, boxGeo, cylGeo, sphereGeo, planeGeo, texMat, PALETTE as P, surface } from '../rendering/materials.js';
+import { mat, boxGeo, roundBoxGeo, cylGeo, sphereGeo, planeGeo, texMat, PALETTE as P, surface } from '../rendering/materials.js';
 import { textTexture, paintTexture } from '../rendering/textures.js';
 
 function box(g, w, h, d, m, x = 0, y = 0, z = 0, cast = true) {
-  const mesh = new THREE.Mesh(boxGeo(w, h, d), m);
+  // Textured faces (screens, labels) keep sharp boxes so their UVs stay exact.
+  const mesh = new THREE.Mesh(m.map ? boxGeo(w, h, d) : roundBoxGeo(w, h, d), m);
   mesh.position.set(x, y, z);
   mesh.castShadow = cast; mesh.receiveShadow = true;
   g.add(mesh);
   return mesh;
 }
-function cyl(g, rt, rb, h, m, x = 0, y = 0, z = 0, seg = 12) {
+function cyl(g, rt, rb, h, m, x = 0, y = 0, z = 0, seg = 20) {
   const mesh = new THREE.Mesh(cylGeo(rt, rb, h, seg), m);
   mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true;
   g.add(mesh); return mesh;
@@ -242,7 +243,7 @@ export const PROPS = {
     plane(g, w, h, texMat(tex, { emissive }), 0, 0, 0.01);
     return { obj: g, foot: null };
   },
-  window({ w = 1.2, h = 1.3, night = false }) {
+  window({ w = 1.2, h = 1.3, night = false, curtain = null }) {
     const g = new THREE.Group();
     const glassTex = paintTexture(`window:${night}`, 128, 128, (x, W, H) => {
       const gr = x.createLinearGradient(0, 0, 0, H);
@@ -259,6 +260,62 @@ export const PROPS = {
     box(g, w + 0.1, 0.06, 0.08, fm, 0, h / 2, 0.02, false); box(g, w + 0.1, 0.08, 0.14, fm, 0, -h / 2, 0.05, false);
     box(g, 0.06, h, 0.08, fm, -w / 2, 0, 0.02, false); box(g, 0.06, h, 0.08, fm, w / 2, 0, 0.02, false);
     box(g, 0.04, h, 0.05, fm, 0, 0, 0.02, false); box(g, w, 0.04, 0.05, fm, 0, 0, 0.02, false);
+    // Curtains (interior windows): two soft folded panels and a rail.
+    if (curtain != null) {
+      const cm = mat(curtain, { rough: 1, side: THREE.DoubleSide });
+      const folds = (cx) => { const pg = new THREE.PlaneGeometry(w * 0.32, h + 0.35, 8, 1); const pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) pp.setZ(i, Math.sin(pp.getX(i) / (w * 0.32) * Math.PI * 6) * 0.025); pg.computeVertexNormals(); const m = new THREE.Mesh(pg, cm); m.position.set(cx, -0.08, 0.1); m.castShadow = true; g.add(m); };
+      folds(-w / 2 - 0.02); folds(w / 2 + 0.02);
+      cyl(g, 0.015, 0.015, w + 0.7, mat(P.brass, { metal: 0.7, rough: 0.35 }), 0, h / 2 + 0.12, 0.1, 8).rotation.z = Math.PI / 2;
+    }
+    return { obj: g, foot: null };
+  },
+  // ---- Street furniture and dressing
+  awning({ w = 3, d = 1.1, color = 0x7a1f1a, stripe = 0xece7dd }) {
+    const g = new THREE.Group();
+    const t = paintTexture(`awning:${color}:${stripe}`, 128, 32, (x, W, H) => { for (let i = 0; i < 8; i++) { x.fillStyle = `#${(i % 2 ? stripe : color).toString(16).padStart(6, '0')}`; x.fillRect(i * W / 8, 0, W / 8, H); } });
+    const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide });
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); top.rotation.x = -Math.PI / 2 + 0.38; top.position.set(0, -0.2, d / 2 - 0.05); top.castShadow = true; g.add(top);
+    const val = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.22), m); val.position.set(0, -0.52, d * 0.92); g.add(val);
+    return { obj: g, foot: null };
+  },
+  bin({ color = 0x2d3a32 }) {
+    const g = new THREE.Group(); const m = mat(color, { rough: 0.5, metal: 0.3 });
+    cyl(g, 0.24, 0.21, 0.85, m, 0, 0.425, 0, 18); cyl(g, 0.26, 0.26, 0.05, m, 0, 0.87, 0, 18);
+    for (const y of [0.25, 0.6]) cyl(g, 0.245, 0.245, 0.03, mat(0x1d2621, { rough: 0.5 }), 0, y, 0, 18);
+    return { obj: g, foot: [0.5, 0.5] };
+  },
+  bollard({ color = 0x1d1f21 }) {
+    const g = new THREE.Group(); const m = mat(color, { rough: 0.4, metal: 0.4 });
+    cyl(g, 0.08, 0.1, 0.9, m, 0, 0.45, 0, 16); const cap = new THREE.Mesh(sphereGeo(0.085, 14), m); cap.position.set(0, 0.92, 0); g.add(cap);
+    cyl(g, 0.105, 0.105, 0.04, mat(P.brass, { metal: 0.7, rough: 0.4 }), 0, 0.75, 0, 16);
+    return { obj: g, foot: [0.22, 0.22] };
+  },
+  puddle({ w = 1.4, d = 0.9 }) {
+    const g = new THREE.Group();
+    const geo = new THREE.CircleGeometry(0.5, 28); const pp = geo.attributes.position;
+    for (let i = 1; i < pp.count; i++) { const a = Math.atan2(pp.getY(i), pp.getX(i)); const k = 1 + Math.sin(a * 3 + w) * 0.12 + Math.sin(a * 5) * 0.06; pp.setXY(i, pp.getX(i) * k, pp.getY(i) * k); }
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x161b20, roughness: 0.12, metalness: 0, envMapIntensity: 0.5, transparent: true, opacity: 0.75 }));
+    m.rotation.x = -Math.PI / 2; m.scale.set(w, d, 1); m.position.y = 0.012; g.add(m);
+    return { obj: g, foot: null };
+  },
+  planter({ w = 0.9, color = 0x6b4a31, leaves = 0x4f6a3a }) {
+    const g = new THREE.Group();
+    box(g, w, 0.45, 0.4, mat(color, { rough: 0.8 }), 0, 0.225, 0);
+    const lm = mat(leaves, { rough: 0.9 });
+    for (let i = 0; i < 7; i++) { const l = new THREE.Mesh(sphereGeo(0.13 + (i % 3) * 0.03, 12), lm); l.position.set(-w / 2 + 0.1 + i * (w - 0.2) / 6, 0.5 + (i % 2) * 0.06, (i % 3 - 1) * 0.08); l.castShadow = true; g.add(l); }
+    for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(sphereGeo(0.035, 8), mat([0xb4372f, 0xe0b440, 0xece7dd][i % 3], { rough: 0.7 })); f.position.set(-w / 2 + 0.2 + i * (w - 0.4) / 3, 0.66, 0.08); g.add(f); }
+    return { obj: g, foot: [w, 0.42] };
+  },
+  pictureFrame({ w = 0.5, h = 0.4, color = P.woodDark, art = 0 }) {
+    const g = new THREE.Group();
+    const t = paintTexture(`art:${art}`, 128, 100, (x, W, H) => {
+      const pal = [['#6f8a5a', '#a9c0d0', '#d9cfb0'], ['#5f7383', '#c7cdd2', '#8a6a58'], ['#8a3b33', '#d6c7a8', '#3f2c1f'], ['#3a5a6a', '#e0d6c4', '#9a7650']][art % 4];
+      x.fillStyle = pal[1]; x.fillRect(0, 0, W, H); x.fillStyle = pal[0]; x.fillRect(0, H * 0.55, W, H * 0.45);
+      x.fillStyle = pal[2]; x.beginPath(); x.moveTo(0, H * 0.6); x.quadraticCurveTo(W * 0.4, H * 0.3, W, H * 0.62); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+    });
+    box(g, w + 0.08, h + 0.08, 0.035, mat(color, { rough: 0.5 }), 0, 0, 0.0175, false);
+    box(g, w, h, 0.01, mat(0xf2eee6, { rough: 0.9 }), 0, 0, 0.035, false);
+    plane(g, w * 0.8, h * 0.78, texMat(t), 0, 0, 0.041);
     return { obj: g, foot: null };
   },
   door({ color = 0x5a3a28, w = 0.9, h = 2.05, open = 0, number = null }) {

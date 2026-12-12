@@ -84,7 +84,7 @@ export const calloway = {
     { type: 'mug', x: -2.78, y: 0.785, z: -1.78, color: 0xb4372f, chipped: true, when: { state: ['kitchen_swap', 'kitchen2'] }, interact: { label: 'Look', name: 'Second mug', y: 0.85, r: 1.1, actions: [{ evidence: 'ev_mug' }, { say: 'A red mug with a chip in the rim. Still warm. Whoever was drinking from it has only just stepped out of the room, or out of the world.' }] } },
     { type: 'wallClock', x: -5.53, z: -2.3, rot: 90, hh: 7, mm: 40, y: 1.9, when: notGreen, interact: { label: 'Look', name: 'Kitchen clock', y: 1.9, r: 1.6, actions: [{ flag: 'ch1.saw_stopped' }, { evidence: 'ev_stopped_clock' }, { say: 'Twenty to eight. The second hand isn\'t moving. Not slow. Stopped.' }] } },
     { type: 'frame', x: -1.6, y: 1.5, z: -0.08, rot: 180, w: 0.36, h: 0.44, tex: tex.calendar(), when: notGreen, interact: { label: 'Read', name: 'Calendar', y: 1.5, r: 1.3, actions: [{ doc: 'calendar' }] } },
-    { type: 'window', x: -5.53, y: 1.5, z: -0.9, rot: 90, w: 1.0, h: 1.1 },
+    { type: 'window', x: -5.53, y: 1.5, z: -0.9, rot: 90, w: 1.0, h: 1.1, curtain: 0xc9b98a },
     { type: 'frame', x: -5.16, y: 1.35, z: -3.27, w: 0.12, h: 0.08, color: 0xd8cfb9, when: { state: ['kitchen_swap', 'kitchen2'] } },
     // ---------------- Green room (the same space, an older draft)
     { type: 'bunkbed', x: -4.95, z: -2.0, rot: 0, when: green },
@@ -109,14 +109,16 @@ export const calloway = {
     { type: 'lamp', x: 6.1, z: -4.5 },
     { type: 'sideTable', x: 1.1, z: -0.4 },
     { type: 'phone', x: 1.1, y: 0.65, z: -0.4, interact: { label: 'Answer', name: 'Telephone', y: 0.7, r: 1.2, when: { all: ['ch1.hall_grew', { not: 'ch1.called_back' }] }, actions: [{ flag: 'ch1.called_back' }, { dialogue: 'phone_call' }, { achievement: 'answered_phone' }, { evidence: 'ev_phone' }] } },
-    { type: 'window', x: 6.53, y: 1.5, z: -2.6, rot: 270, w: 1.6, h: 1.3 },
+    { type: 'window', x: 6.53, y: 1.5, z: -2.6, rot: 270, w: 1.6, h: 1.3, curtain: 0x7a3f35 },
+    { type: 'pictureFrame', x: 3.6, y: 1.65, z: -0.07, rot: 180, w: 0.7, h: 0.5, art: 1 },
+    { type: 'pictureFrame', x: 0.67, y: 1.6, z: -2.4, rot: 90, w: 0.4, h: 0.5, art: 0 },
     { type: 'plant', x: 6.15, z: -0.45 },
     // ---------------- Bedroom
     { type: 'bed', x: 3.75, z: -6.5, rot: 270, color: 0x6f7f8c, interact: { label: 'Look', name: 'Bed', y: 0.6, r: 1.6, actions: [{ say: 'One pillow is dented. The other has never been slept on. You always sleep on the left. You don\'t know how you know that.' }] } },
     { id: 'nightstand', type: 'nightstand', x: 4.55, z: -7.62, interact: { label: 'Open', name: 'Bedside drawer', y: 0.4, r: 1.3, actions: [{ if: { solved: 'drawer' }, then: [{ say: 'Empty now, apart from dust and a single hairgrip that isn\'t yours.' }], else: [{ puzzle: 'drawer' }] }] } },
     { type: 'alarmClock', x: 4.42, y: 0.55, z: -7.6, hh: 7, mm: 12, interact: { label: 'Look', name: 'Alarm clock', y: 0.6, r: 1.3, actions: [{ say: 'Twelve minutes past seven. You switched it off. It\'s still ticking, which clocks do, but it sounds smug about it.' }] } },
     { type: 'wardrobe', x: 1.4, z: -7.6, interact: { label: 'Open', name: 'Wardrobe', y: 1.0, r: 1.3, actions: [{ say: 'Your coats, your shirts. At the back, a yellow scarf that isn\'t your colour and smells faintly of cinnamon.' }, { flag: 'ch1.scarf' }] } },
-    { type: 'window', x: 4.93, y: 1.5, z: -6.5, rot: 270, w: 1.2, h: 1.2 },
+    { type: 'window', x: 4.93, y: 1.5, z: -6.5, rot: 270, w: 1.2, h: 1.2, curtain: 0x5a6a7a },
     { type: 'frame', x: 2.2, y: 1.5, z: -5.08, rot: 180, w: 0.4, h: 0.3, tex: tex.beachPhoto(), interact: { label: 'Look', name: 'Photograph', y: 1.5, r: 1.3, actions: [{ doc: 'photo_beach' }, { question: 'q_photo' }] } },
     { type: 'rug', x: 2.2, z: -6.5, w: 1.3, d: 1.0, color: 0x4f5a66 },
     // ---------------- Landing

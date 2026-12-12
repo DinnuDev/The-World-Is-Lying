@@ -230,3 +230,15 @@ button.card:hover:not(:disabled) { border-color: var(--amber); }
 .cal-d .n { font-weight: 700; }
 .cal-d .m { font-family: "Bradley Hand", "Segoe Print", var(--serif); font-size: 0.78rem; line-height: 1.15; margin-top: 0.1rem; }
 .cal-d.marked { background: #efe6cf; }
+
+/* ---------- Help: how to play, what now? ---------- */
+.help { width: min(720px, 100%); }
+.help-grid { display: grid; gap: 0.1rem; margin-bottom: 0.8rem; }
+.help-row { display: grid; grid-template-columns: minmax(7rem, 30%) 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.help-k { color: var(--amber); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 0.15rem; }
+.help-v { color: var(--paper); line-height: 1.45; }
+.help-h { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; margin: 1rem 0 0.3rem; color: var(--paper); }
+.help p { line-height: 1.55; color: var(--paper-2, #d6d0c4); margin: 0.3rem 0 0.6rem; }
+.help-goal { font-family: var(--serif); font-size: 1.15rem; color: var(--paper) !important; }
+.help-hint { padding: 0.6rem 0.8rem; background: rgba(236,231,221,0.05); border-left: 2px solid var(--amber); }
+@media (max-width: 560px) { .help-row { grid-template-columns: 1fr; gap: 0.2rem; } }
